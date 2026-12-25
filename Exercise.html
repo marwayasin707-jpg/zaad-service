@@ -1,0 +1,895 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAAD SERVICE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e9eef5;
+    min-height: 100vh;
+}
+
+header {
+    background: #008744;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 10px;
+}
+
+.phone {
+    width: 290px;
+    height: 560px;
+    background: #080808;
+    border-radius: 38px;
+    padding: 12px;
+    border: 3px solid #252525;
+    box-shadow: 0 15px 30px #0003;
+    position: relative;
+}
+
+.notch {
+    width: 85px;
+    height: 15px;
+    background: #080808;
+    border-radius: 20px;
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.screen {
+    height: 100%;
+    background: #f4f5f7;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.status {
+    background: #f4f5f7;
+    padding: 20px 15px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #222;
+    flex-shrink: 0;
+}
+
+.title {
+    background: #008744;
+    color: white;
+    text-align: center;
+    padding: 13px 5px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.content {
+    flex: 1;
+    min-height: 0;
+    padding: 15px 15px 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.heading {
+    text-align: center;
+    color: #006d39;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.message {
+    font-size: 14px;
+    color: #222;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.message::-webkit-scrollbar {
+    width: 4px;
+}
+
+.message::-webkit-scrollbar-thumb {
+    background: #008744;
+    border-radius: 10px;
+}
+
+.input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #444;
+    background: transparent;
+    padding: 10px 5px;
+    font-size: 16px;
+    outline: none;
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.input:focus {
+    border-bottom-color: #008744;
+}
+
+.buttons {
+    display: flex;
+    border-top: 1px solid #ccc;
+    margin: 0 -15px;
+    flex-shrink: 0;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 15px 5px;
+    border: none;
+    background: #f1f1f1;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+
+.buttons button + button {
+    border-left: 1px solid #ccc;
+}
+
+.buttons button:hover {
+    background: #e0e0e0;
+    color: #008744;
+}
+
+/* MENU OPTIONS */
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 9px 7px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 14px;
+    color: #222;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+.option:hover {
+    background: #dcefe4;
+    color: #008744;
+}
+
+.option:active {
+    background: #008744;
+    color: white;
+}
+
+.home {
+    width: 42px;
+    height: 42px;
+    border: 2px solid #008744;
+    border-radius: 50%;
+    margin: 10px auto 3px;
+    background: #080808;
+    flex-shrink: 0;
+}
+
+@media(max-height:650px) {
+    .phone {
+        transform: scale(.88);
+        transform-origin: top center;
+    }
+}
+
+@media(max-width:350px) {
+    .phone {
+        width: 270px;
+        height: 540px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>– ZAAD SERVICE –</header>
+
+<div class="container">
+<div class="phone">
+<div class="notch"></div>
+
+<div class="screen">
+
+<div class="status">
+<span>9:41</span>
+<span>● ● ▰</span>
+</div>
+
+<div class="title">– ZAAD SERVICE –</div>
+
+<div class="content">
+
+<div class="heading" id="heading">
+Dial USSD code
+</div>
+
+<div class="message" id="message">
+Dial *888# to open ZAAD Services.
+</div>
+
+<input class="input" id="input"
+placeholder="*888#"
+autocomplete="off">
+
+<div class="buttons">
+<button onclick="cancel()">Cancel</button>
+<button id="action" onclick="send()">Call</button>
+</div>
+
+</div>
+
+<div class="home"></div>
+</div>
+</div>
+
+<script>
+
+let page = "dial";
+let balance = 150;
+let pin = "1234";
+let receiver = "";
+let amount = 0;
+let reference = "";
+let transactions = [];
+
+const heading = document.getElementById("heading");
+const message = document.getElementById("message");
+const input = document.getElementById("input");
+const action = document.getElementById("action");
+
+function show(title, text, placeholder, button) {
+    heading.innerText = title;
+    message.innerHTML = "";
+    message.innerText = text;
+    input.value = "";
+    input.placeholder = placeholder;
+    action.innerText = button;
+}
+
+function menu() {
+    page = "menu";
+
+    heading.innerText = "– ZAAD SERVICES –";
+    message.innerHTML = "";
+
+    const options = [
+        ["1", "Show Balance"],
+        ["2", "Send Money"],
+        ["3", "Withdraw Cash"],
+        ["4", "Pay Bill"],
+        ["5", "Show Transaction"],
+        ["6", "E-Voucher"],
+        ["7", "Account Management"],
+        ["8", "Darasalam Bank"],
+        ["9", "TAAJ"],
+        ["00", "EXIT"]
+    ];
+
+    options.forEach(function(item) {
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.innerText = item[0] + ". " + item[1];
+
+        button.onclick = function() {
+            input.value = item[0];
+            send();
+        };
+
+        message.appendChild(button);
+    });
+
+    input.value = "";
+    input.placeholder = "Reply";
+    action.innerText = "Send";
+}
+
+function start() {
+    page = "dial";
+
+    show("Dial USSD code",
+        "Dial *888# to open ZAAD Services.",
+        "*888#", "Call");
+}
+
+function success(text) {
+    page = "success";
+
+    show("ZAAD SERVICE",
+        text,
+        "",
+        "Finish");
+}
+
+function record(text) {
+    transactions.unshift(
+        text + "\nStatus: Successful"
+    );
+}
+
+function send() {
+
+    let value = input.value.trim();
+
+    if (page === "dial") {
+
+        if (value === "*888#" || value === "") {
+            page = "pin";
+
+            show("Enter your PIN",
+                "Enter your ZAAD PIN:",
+                "Enter PIN",
+                "Send");
+        }
+
+        else {
+            alert("Please dial *888#");
+        }
+    }
+
+    else if (page === "pin") {
+
+        if (value !== pin) {
+            alert("Incorrect PIN. Demo PIN is 1234");
+            return;
+        }
+
+        menu();
+    }
+
+    else if (page === "menu") {
+
+        if (value === "1") {
+
+            page = "balance";
+
+            show("Account Balance",
+                "Your available balance is:\n\n$" +
+                balance.toFixed(2),
+                "Reply",
+                "Send");
+        }
+
+        else if (value === "2") {
+
+            page = "receiver";
+
+            show("Send Money",
+                "Enter recipient mobile number:",
+                "Mobile number",
+                "Next");
+        }
+
+        else if (value === "3") {
+
+            page = "withdraw";
+
+            show("Withdraw Cash",
+                "Enter amount to withdraw:",
+                "Amount in USD",
+                "Next");
+        }
+
+        else if (value === "4") {
+
+            page = "bill";
+
+            show("Pay Bill",
+                "Enter bill reference number:",
+                "Reference number",
+                "Next");
+        }
+
+        else if (value === "5") {
+
+            page = "transaction";
+
+            show("Transaction History",
+                transactions.length > 0
+                ? transactions.join("\n\n")
+                : "No transactions yet.",
+                "Reply",
+                "Send");
+        }
+
+        else if (value === "6") {
+
+            page = "voucher";
+
+            show("E-Voucher",
+                "1. Buy Voucher\n\n2. Redeem Voucher",
+                "Reply",
+                "Send");
+        }
+
+        else if (value === "7") {
+
+            page = "account";
+
+            show("Account Management",
+                "1. Change PIN\n\n2. Account Information",
+                "Reply",
+                "Send");
+        }
+
+        else if (value === "8") {
+
+            page = "bank";
+
+            show("Darasalam Bank",
+                "1. Bank Transfer\n\n2. Bank Balance",
+                "Reply",
+                "Send");
+        }
+
+        else if (value === "9") {
+
+            page = "taaj";
+
+            show("TAAJ",
+                "1. TAAJ Balance\n\n2. TAAJ Services",
+                "Reply",
+                "Send");
+        }
+
+        else if (value === "00") {
+
+            success("Thank you for using ZAAD.\n\nSession ended.");
+        }
+
+        else {
+            alert("Invalid selection. Try again.");
+        }
+    }
+
+    else if (page === "receiver") {
+
+        if (value.length < 5) {
+            alert("Enter a valid mobile number");
+            return;
+        }
+
+        receiver = value;
+        page = "amount";
+
+        show("Send Money",
+            "Recipient: " + receiver +
+            "\n\nEnter amount to send:",
+            "Amount in USD",
+            "Next");
+    }
+
+    else if (page === "amount") {
+
+        amount = Number(value);
+
+        if (amount <= 0 || isNaN(amount)) {
+            alert("Enter a valid amount");
+            return;
+        }
+
+        if (amount > balance) {
+            alert("Insufficient balance!");
+            return;
+        }
+
+        page = "confirm";
+
+        show("Confirm Transfer",
+            "Recipient: " + receiver +
+            "\n\nAmount: $" + amount.toFixed(2) +
+            "\n\n1. Confirm\n\n2. Cancel",
+            "Reply",
+            "Send");
+    }
+
+    else if (page === "confirm") {
+
+        if (value === "1") {
+
+            if (amount > balance) {
+                alert("Insufficient balance!");
+                menu();
+                return;
+            }
+
+            balance -= amount;
+
+            record("Sent $" + amount.toFixed(2) +
+                   " to " + receiver);
+
+            success(
+                "Transaction Successful!\n\n" +
+                "To: " + receiver +
+                "\nAmount: $" + amount.toFixed(2) +
+                "\nNew Balance: $" + balance.toFixed(2) +
+                "\n\nThank you for using ZAAD."
+            );
+        }
+
+        else if (value === "2") {
+            menu();
+        }
+
+        else {
+            alert("Enter 1 to confirm or 2 to cancel");
+        }
+    }
+
+    else if (page === "withdraw") {
+
+        amount = Number(value);
+
+        if (amount <= 0 || isNaN(amount)) {
+            alert("Enter valid amount");
+            return;
+        }
+
+        if (amount > balance) {
+            alert("Insufficient balance!");
+            return;
+        }
+
+        page = "withdrawConfirm";
+
+        show("Withdraw Cash",
+            "Amount: $" + amount.toFixed(2) +
+            "\n\n1. Confirm\n\n2. Cancel",
+            "Reply",
+            "Next");
+    }
+
+    else if (page === "withdrawConfirm") {
+
+        if (value === "1") {
+
+            if (amount > balance) {
+                alert("Insufficient balance");
+                menu();
+                return;
+            }
+
+            balance -= amount;
+
+            record("Withdraw $" + amount.toFixed(2));
+
+            success("Withdrawal Successful!\n\nAmount: $" +
+                    amount.toFixed(2) +
+                    "\nNew Balance: $" + balance.toFixed(2));
+        }
+
+        else {
+            menu();
+        }
+    }
+
+    else if (page === "bill") {
+
+        reference = value;
+        page = "billAmount";
+
+        show("Pay Bill",
+            "Reference: " + reference +
+            "\n\nEnter bill amount:",
+            "Amount",
+            "Next");
+    }
+
+    else if (page === "billAmount") {
+
+        amount = Number(value);
+
+        if (amount <= 0 || isNaN(amount)) {
+            alert("Enter valid amount");
+            return;
+        }
+
+        if (amount > balance) {
+            alert("Insufficient balance!");
+            return;
+        }
+
+        page = "billConfirm";
+
+        show("Confirm Bill",
+            "Reference: " + reference +
+            "\nAmount: $" + amount.toFixed(2) +
+            "\n\n1. Confirm\n\n2. Cancel",
+            "Reply",
+            "Send");
+    }
+
+    else if (page === "billConfirm") {
+
+        if (value === "1") {
+
+            balance -= amount;
+
+            record("Bill payment $" + amount.toFixed(2));
+
+            success("Bill Payment Successful!\n\nReference: " +
+                    reference +
+                    "\nNew Balance: $" + balance.toFixed(2));
+        }
+
+        else {
+            menu();
+        }
+    }
+
+    else if (page === "voucher") {
+
+        if (value === "1") {
+
+            page = "voucherBuy";
+
+            show("Buy Voucher",
+                "Enter voucher amount:",
+                "Amount",
+                "Next");
+        }
+
+        else if (value === "2") {
+
+            page = "voucherRedeem";
+
+            show("Redeem Voucher",
+                "Enter voucher code:",
+                "Voucher code",
+                "Send");
+        }
+
+        else {
+            alert("Invalid option");
+        }
+    }
+
+    else if (page === "voucherBuy") {
+
+        amount = Number(value);
+
+        if (amount <= 0 || isNaN(amount)) {
+            alert("Enter valid amount");
+            return;
+        }
+
+        if (amount > balance) {
+            alert("Insufficient balance");
+            return;
+        }
+
+        balance -= amount;
+
+        record("Voucher purchased $" + amount.toFixed(2));
+
+        success("Voucher Purchased!\n\nAmount: $" +
+                amount.toFixed(2) +
+                "\nNew Balance: $" + balance.toFixed(2));
+    }
+
+    else if (page === "voucherRedeem") {
+
+        if (value.length < 4) {
+            alert("Invalid voucher code");
+            return;
+        }
+
+        success("Voucher Redeemed Successfully!\n\nDemo voucher");
+    }
+
+    else if (page === "account") {
+
+        if (value === "1") {
+
+            page = "changePin";
+
+            show("Change PIN",
+                "Enter new PIN:",
+                "New PIN",
+                "Send");
+        }
+
+        else if (value === "2") {
+
+            page = "accountInfo";
+
+            show("Account Information",
+                "ZAAD Demo Account\n\nBalance: $" +
+                balance.toFixed(2),
+                "Reply",
+                "Send");
+        }
+
+        else {
+            alert("Invalid option");
+        }
+    }
+
+    else if (page === "changePin") {
+
+        if (value.length < 4) {
+            alert("PIN must be at least 4 digits");
+            return;
+        }
+
+        pin = value;
+
+        success("PIN Changed Successfully!");
+    }
+
+    else if (page === "accountInfo") {
+        menu();
+    }
+
+    else if (page === "bank") {
+
+        if (value === "1") {
+
+            page = "bankTransfer";
+
+            show("Bank Transfer",
+                "Enter account number:",
+                "Account number",
+                "Next");
+        }
+
+        else if (value === "2") {
+
+            page = "bankBalance";
+
+            show("Bank Balance",
+                "Darasalam Demo Balance:\n\n$" +
+                balance.toFixed(2),
+                "Reply",
+                "Send");
+        }
+
+        else {
+            alert("Invalid option");
+        }
+    }
+
+    else if (page === "bankTransfer") {
+
+        receiver = value;
+        page = "bankAmount";
+
+        show("Bank Transfer",
+            "Account: " + receiver +
+            "\n\nEnter amount:",
+            "Amount",
+            "Next");
+    }
+
+    else if (page === "bankAmount") {
+
+        amount = Number(value);
+
+        if (amount <= 0 || isNaN(amount)) {
+            alert("Enter valid amount");
+            return;
+        }
+
+        if (amount > balance) {
+            alert("Insufficient balance");
+            return;
+        }
+
+        balance -= amount;
+
+        record("Bank transfer $" + amount.toFixed(2));
+
+        success("Bank Transfer Successful!\n\nAmount: $" +
+                amount.toFixed(2) +
+                "\nNew Balance: $" + balance.toFixed(2));
+    }
+
+    else if (page === "bankBalance") {
+        menu();
+    }
+
+    else if (page === "taaj") {
+
+        if (value === "1") {
+
+            page = "taajBalance";
+
+            show("TAAJ Balance",
+                "Demo Balance:\n\n$50.00",
+                "Reply",
+                "Send");
+        }
+
+        else if (value === "2") {
+
+            success("Welcome to TAAJ Services!\n\nDemo only");
+        }
+
+        else {
+            alert("Invalid option");
+        }
+    }
+
+    else if (page === "taajBalance") {
+        menu();
+    }
+
+    else if (page === "balance" ||
+             page === "transaction" ||
+             page === "success") {
+
+        menu();
+    }
+
+    else {
+        menu();
+    }
+}
+
+function cancel() {
+
+    if (page === "dial") {
+        input.value = "";
+    }
+
+    else {
+        menu();
+    }
+}
+
+input.addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        send();
+    }
+});
+
+</script>
+
+</body>
+</html>
